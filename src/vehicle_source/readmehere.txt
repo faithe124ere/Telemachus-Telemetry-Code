@@ -1,0 +1,1 @@
+This will pair with the vehicle header to act as the vehicle orchestrator much like creating a main "Robot" class that commands all subsystems in an FTC bot.
