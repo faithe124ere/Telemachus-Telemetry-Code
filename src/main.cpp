@@ -3,7 +3,7 @@
 #include "therm.h"
 #include "accel.h"
 // put function declarations here:
-int myFunction(int, int);
+
 
 
 //IMU imu(Wire, 10);
@@ -20,8 +20,14 @@ void setup() {
   // put your setup code here, to run once:
   Serial.begin(115200);
 
+  pinMode(NEOPIXEL_POWER, OUTPUT);
+  digitalWrite(NEOPIXEL_POWER, HIGH); // Power ON the onboard NeoPixel!
+  rgbLedWrite(PIN_NEOPIXEL, 0, 50, 0); // Solid Green immediately on boot
+  delay(2000); //temporary
+  Serial.println("Setup complete");
+  Serial.println("Initializing sensors...");
   
-  Wire1.begin();
+  Wire.begin();
 
 
   //imu.init(0x69);
@@ -32,24 +38,27 @@ void setup() {
 void loop() {
   // put your main code here, to run repeatedly:
   //imu.update();
-  Serial.println("hello world");
+  //Serial.println("hello world");
+
+  rgbLedWrite(PIN_NEOPIXEL, 0, 50, 0); // Green
+  
+  //Serial.println("heartbeat");
   baro.update();
   accel.update();
-  neopixelWrite(PIN_NEOPIXEL, 0, 50, 0); // Green
-  Serial.println("this is flightboard how copy");
-
+  
 
   if(millis() - lastPrintMs >= PRINT_INTERVAL_MS){
     lastPrintMs = millis();
     //imu_data = imu.getData();
     accel_data = accel.getData();
-    baro_data = baro.getData();
+    baro_data = baro.getBaroData();
 
 
     
     //Serial.printf("IMU gyro: %.2f, %.2f, %.2f\n", imu_data.gyro.x, imu_data.gyro.y, imu_data.gyro.z);
     Serial.printf("Accel: %.2f, %.2f, %.2f\n", accel_data.x, accel_data.y, accel_data.z);
     Serial.printf("Barometer: %.2f\n\n", baro_data.pressure);
+    
     }
 }
 

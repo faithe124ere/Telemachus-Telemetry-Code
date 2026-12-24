@@ -1,11 +1,11 @@
 #include "therm.h"
 Therm::Therm(TwoWire& wire, unsigned long readIntervalMs)
-    : _wire(&wire), _readInterval(readIntervalMs) {}
+    : _wire(&wire), _bme280(), _readInterval(readIntervalMs) {}
 
 bool Therm::init(uint8_t i2cAddr) {
    
     // Attempt to connect to the temperature sensor over default I2C (Wire)
-    if (!_bme280.begin(i2cAddr)) {
+    if (!_bme280.begin(i2cAddr,_wire)) {
         _baroData.isValid = false;
         
         return false;

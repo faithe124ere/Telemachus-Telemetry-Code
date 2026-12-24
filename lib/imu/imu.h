@@ -25,7 +25,7 @@ struct IMUData{
 
 class IMU {
     public:
-        explicit IMU(TwoWire& wire = &Wire, unsigned long intervalReadMs = 10);
+        explicit IMU(TwoWire& wire = Wire, unsigned long intervalReadMs = 10);
 
         bool init(uint8_t i2cAddr); //0x69 default i2c addr
 
@@ -37,5 +37,5 @@ class IMU {
         IMUData _data;
         unsigned long _lastReadTime = 0;
         unsigned long _readInterval;
-        TwoWire* _wire;
+        TwoWire* _wire = nullptr;
 };

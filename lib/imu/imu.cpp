@@ -1,7 +1,7 @@
 #include "imu.h"
 //#include <Wire.h>
 IMU::IMU(TwoWire& wire, unsigned long readIntervalMs)
-    : _wire(&wire), _readInterval(readIntervalMs) {}
+    : _wire(&wire), _imu(), _readInterval(readIntervalMs) {}
 bool IMU::init(uint8_t i2cAddr) {
     
     if(!_imu.begin_I2C(i2cAddr)){

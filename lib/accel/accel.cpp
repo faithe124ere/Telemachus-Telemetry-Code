@@ -1,7 +1,7 @@
 #include "accel.h"
 // Pass a unique sensor ID (e.g., 12345) to the underlying Adafruit driver
-Accel::Accel(TwoWire* wire, unsigned long readIntervalMs)
-    : _accel(12345,wire), _readInterval(readIntervalMs) {}
+Accel::Accel(TwoWire& wire, unsigned long readIntervalMs)
+    : _accel(12345,&wire), _readInterval(readIntervalMs) {}
 
 bool Accel::init(uint8_t i2cAddr) {
     // Attempt to connect to the ADXL375 over default I2C (Wire)

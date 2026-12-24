@@ -12,7 +12,7 @@ struct BaroData {
 class Therm 
 {
     public:
-        explicit Therm(TwoWire& wire = &Wire, unsigned long readTimeMs=10);
+        explicit Therm(TwoWire& wire = Wire, unsigned long readTimeMs=10);
         bool init(uint8_t i2cAddr); //0x77
 
         void update();
@@ -23,5 +23,5 @@ class Therm
     Adafruit_BME280 _bme280;
     unsigned long _readInterval;
     unsigned long _lastReadTime;
-    TwoWire* _wire;
+    TwoWire* _wire = nullptr;
 };

@@ -11,7 +11,7 @@ struct AccelData{
 };
 class Accel {
     public:
-        explicit Accel(TwoWire* wire = &Wire, unsigned long readIntervalMs=10);
+        explicit Accel(TwoWire& wire = Wire, unsigned long readIntervalMs=10);
 
         bool init(uint8_t i2cAddr); //0x53
 
